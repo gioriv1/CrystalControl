@@ -34,10 +34,10 @@ class Config(object):
 class DevelopmentConfig(Config):
     DEBUG = True
     # --- Configuración MySQL (SQLAlchemy) ---
-    SQLALCHEMY_DATABASE_URI = "mysql+pymysql://crystalcontrol:robloxianos@10.147.17.29:3306/crystalcontrol"
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", "mysql+pymysql://usuario:contraseña@localhost:3306/crystalcontrol")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # --- Configuración PyMongo ---
-    MONGO_URI = "mongodb://crystalcontrol:robloxianos@10.147.17.28:27017/crystalcontrol?authSource=admin"
+    MONGO_URI = os.environ.get("MONGO_URI", "mongodb://usuario:contraseña@localhost:27017/crystalcontrol?authSource=admin")
 
     
